@@ -1,2 +1,0 @@
-# Chess
-Nyoba bikin catur
