@@ -7,7 +7,8 @@ inuutyzdev copyright
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>9G Big Family</title>
-<link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&display=swap" rel="stylesheet">
+<link rel="icon" href="https://files.catbox.moe/6v81l2.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Patrick+Hand&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <style>
 :root{--bg:#fff;--ink:#18181b;--p:#422ad5;--dot:#0001}
@@ -26,15 +27,19 @@ h1{font-size:clamp(4.5rem,21vw,9rem)}h2{font-size:clamp(3rem,13vw,5rem)}
 .kertas h2,.kertas .p{color:#422ad5}.kertas h2 span{color:#111;display:block}
 .tape{position:absolute;top:-15px;left:50%;width:100px;height:30px;margin-left:-50px;background:#eee9;box-shadow:0 2px 4px #0002;transform:rotate(-5deg)}
 .pin{position:absolute;top:30px;font-size:36px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:28px 18px;width:100%;max-width:800px;margin-top:32px}
-.polaroid{padding:10px 10px 6px;transform:rotate(-3deg)}.polaroid:nth-child(even){transform:rotate(3deg)}
-.polaroid img,.polaroid .kosong{width:100%;aspect-ratio:1;object-fit:cover;display:grid;place-items:center;background:#ddd}
 .pesan{margin-top:28px;width:100%;padding:28px 20px}
 footer{position:relative;z-index:1;padding:64px 24px 130px;border-top:2px dashed var(--dot)}
-.logo{display:inline-grid;place-items:center;width:80px;height:80px;border-radius:22px;background:#f1e6cf;color:#0a2a55;font-size:40px}
-nav{position:fixed;z-index:9;bottom:16px;left:50%;transform:translateX(-50%);display:flex;gap:8px;padding:10px 14px;border:1px solid var(--ink);border-radius:40px;background:var(--bg)}
-nav a,nav button{width:50px;height:50px;border-radius:50%;border:0;display:grid;place-items:center;background:none;color:var(--ink);cursor:pointer}
-nav button{background:var(--p);color:#fff;font-size:24px;margin-left:10px}
+.logo{width:128px;height:128px;border-radius:28px;object-fit:cover;padding:5px;background:#fff;border:3px solid var(--p);box-shadow:5px 6px 0 var(--p)}
+.sosmed{margin-bottom:4px}
+.sosmed a{display:inline-block;padding:8px 16px;color:var(--ink);font-size:52px;line-height:1;transition:color .3s,transform .3s}
+.sosmed a:hover,.sosmed a:active{color:var(--p);transform:scale(1.1)}
+nav{position:fixed;z-index:9;bottom:16px;left:50%;transform:translateX(-50%);display:flex;gap:4px;padding:8px 10px;border:1px solid var(--ink);border-radius:40px;background:var(--bg)}
+nav a,nav button{width:46px;height:46px;flex:none;border-radius:50%;border:0;display:grid;place-items:center;background:none;color:var(--ink);cursor:pointer}
+nav a{transition:background-color .3s,color .3s}
+nav a.aktif{background:var(--p);color:#fff}
+nav button{background:var(--p);color:#fff;margin-left:4px}
+#tema{padding:0;line-height:1;font-size:22px}
+#tema i{display:block}
 svg.i{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .bagan{width:100%;max-width:420px;font:17px/1.4 system-ui,sans-serif;background:linear-gradient(var(--p),var(--p)) center/2px 100% no-repeat}
 .bagan b{display:block;margin:10px auto 0;max-width:150px;padding:10px 6px;border-radius:30px;background:#fff;color:#111;border:2px solid var(--p)}
@@ -51,11 +56,16 @@ svg.i{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .slide.tengah{opacity:1;z-index:2}
 .slide.kiri{opacity:.4;transform:translateX(-62%) scale(.8)}
 .slide.kanan{opacity:.4;transform:translateX(62%) scale(.8)}
-.slide img,.slide .kosong{width:100%;aspect-ratio:4/3;object-fit:cover;display:grid;place-items:center;background:#ddd;border-radius:10px}
+.slide:not(.tengah){pointer-events:none}
+.slide img,.slide .kosong{width:100%;aspect-ratio:4/3;object-fit:contain;display:grid;place-items:center;background:#ddd;border-radius:10px}
 .tombol{display:flex;justify-content:center;align-items:center;gap:20px}
-.tombol button{width:46px;height:46px;border-radius:50%;border:0;background:var(--p);color:#fff;font-size:28px;cursor:pointer}
-.muncul{opacity:0;translate:0 40px}
-.muncul{transition:opacity .9s ease,translate .9s ease}
+.tombol button{width:46px;height:46px;border-radius:50%;border:0;background:var(--p);color:#fff;font-size:20px;cursor:pointer}
+.lihat{display:block;width:100%;margin-top:10px;padding:8px;font:inherit;background:#fff;color:#111;border:2px solid #18181b;border-radius:30px;box-shadow:2px 3px 0 var(--p);cursor:pointer}
+dialog{width:min(92vw,560px);padding:14px;border:2px solid var(--p);border-radius:18px;background:var(--bg);color:var(--ink);text-align:center;font:inherit}
+dialog::backdrop{background:#000c}
+dialog img{display:block;max-width:100%;max-height:65vh;margin:10px auto;border-radius:10px}
+#tutup{display:block;margin-left:auto;width:42px;height:42px;border-radius:50%;border:0;background:var(--p);color:#fff;font-size:22px;cursor:pointer}
+.muncul{opacity:0;translate:0 40px;transition:opacity .9s ease,translate .9s ease}
 .muncul.tampak{opacity:1;translate:none}
 @property --bg{syntax:"<color>";inherits:true;initial-value:#1d232a}
 @property --ink{syntax:"<color>";inherits:true;initial-value:#ecf9ff}
@@ -64,20 +74,9 @@ svg.i{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke
 @media(prefers-reduced-motion:reduce){.muncul{opacity:1;translate:none;transition:none}}
 a,button{-webkit-tap-highlight-color:transparent;user-select:none}
 button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none}
-#tema{padding:0;line-height:1;font-size:22px}
-#tema i{display:block}
-nav{gap:4px;padding:8px 10px}
-nav a,nav button{width:46px;height:46px;flex:none}
-nav button{margin-left:4px}
-nav a{transition:background-color .3s,color .3s}
-nav a.aktif{background:var(--p);color:#fff}
-.slide img{object-fit:contain}
-.lihat{display:block;width:100%;margin-top:10px;padding:8px;font:inherit;background:#fff;color:#111;border:2px solid #18181b;border-radius:30px;box-shadow:2px 3px 0 var(--p);cursor:pointer}
-.slide:not(.tengah){pointer-events:none}
-dialog{width:min(92vw,560px);padding:14px;border:2px solid var(--p);border-radius:18px;background:var(--bg);color:var(--ink);text-align:center;font:inherit}
-dialog::backdrop{background:#000c}
-dialog img{display:block;max-width:100%;max-height:65vh;margin:10px auto;border-radius:10px}
-#tutup{display:block;margin-left:auto;width:42px;height:42px;border-radius:50%;border:0;background:var(--p);color:#fff;font-size:22px;cursor:pointer}
+.logo-utama{width:min(52vw,200px);aspect-ratio:1;border-radius:50%;object-fit:cover;padding:5px;background:#fff;border:3px solid var(--p);box-shadow:5px 6px 0 var(--p);margin-bottom:28px}
+#beranda{min-height:100vh;min-height:100svh;padding:24px 24px 100px}
+#beranda .logo-utama{width:min(48vw,180px,22vh);margin-bottom:16px}
 </style>
 </head>
 <body>
@@ -85,11 +84,12 @@ dialog img{display:block;max-width:100%;max-height:65vh;margin:10px auto;border-
 <svg class="latar" style="bottom:14%;right:8%;width:180px" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 50Q30 20 50 50T90 50"/><text x="20" y="28" font-size="14" fill="currentColor" stroke="none">E=mc²</text><circle cx="80" cy="80" r="10" stroke-dasharray="4 4"/></svg>
 
 <section id="beranda">
-<span class="d" style="top:6%;left:8%;color:var(--p)">☆</span><span class="d" style="top:9%;right:12%;color:#00d3bb">♡</span><span class="d" style="top:58%;right:5%;color:var(--p)">➤</span><span class="d" style="bottom:12%;left:10%">☺</span>
+<i class="d fa-regular fa-star" style="top:6%;left:8%;color:var(--p)" aria-hidden="true"></i><i class="d fa-regular fa-heart" style="top:9%;right:12%;color:#00d3bb" aria-hidden="true"></i><i class="d fa-solid fa-location-arrow" style="top:58%;right:5%;color:var(--p)" aria-hidden="true"></i><i class="d fa-regular fa-face-smile" style="bottom:12%;left:10%" aria-hidden="true"></i>
+<img class="logo-utama" src="https://files.catbox.moe/6v81l2.jpg" alt="Logo Class IX-G">
 <div class="kecil">Digital class archive</div><h1>Welcome</h1>
-<p class="kecil" style="font-size:24px"><span style="color:#f43098">✦</span> to 9G <span style="color:#f43098">✦</span></p>
+<p class="kecil" style="font-size:24px"><i class="fa-solid fa-star" style="color:#f43098;font-size:16px"></i> to 9G <i class="fa-solid fa-star" style="color:#f43098;font-size:16px"></i></p>
 <div class="badge kecil">Tahun ajaran 2026/2027</div>
-<p class="kecil" style="margin-top:80px;opacity:.5">Explore our story<br><span class="p">↓</span></p>
+<p class="kecil" style="margin-top:28px;opacity:.8">Explore our story<br><i class="fa-solid fa-arrow-down p" style="font-size:28px;margin-top:10px"></i></p>
 </section>
 
 <section id="tentang"><div class="kertas"><div class="tape"></div><span class="pin" style="left:-6px">📎</span><span class="pin" style="right:-6px">📌</span>
@@ -98,13 +98,17 @@ dialog img{display:block;max-width:100%;max-height:65vh;margin:10px auto;border-
 
 <section id="struktur"><h2>Struktur<br><span class="p">kelas.</span></h2><div class="bagan"><div class="wali">Wali kelas<b>Fatiya Dwi</b></div><div class="cabang"><div><i></i>Ketua kelas<b>Aurelya Intan A.</b></div><div><i></i>Wakil ketua<b>Malik Ibrahim</b></div></div><div class="cabang"><div><i></i>Sekretaris<b>Hilmi Bunga W.</b><b>Asih Mbuh</b></div><div><i></i>Bendahara<b>Nelva Mbuh</b><b>Fania Anastasya</b></div></div><div class="cabang"><div><i></i>Kebersihan<b>Ibnu Choirul A.</b><b>Aika Mbuh</b></div><div><i></i>Kerohanian<b>Aditya</b><b>Adenman W.</b></div></div></div></section>
 
-<section id="galeri"><div class="p kecil">📷 Gallery</div><h2>Koleksi<br><span class="p">kenangan.</span></h2><p class="kecil">Foto yang tersimpan rapi.</p><div id="album"></div></section>
+<section id="galeri"><div class="p kecil"><i class="fa-solid fa-camera"></i> Gallery</div><h2>Koleksi<br><span class="p">kenangan.</span></h2><p class="kecil">Foto yang tersimpan rapi.</p><div id="album"></div></section>
 
-<section id="pesan"><div class="p kecil">💬 Messages</div><h2>Titip<br><span class="p">pesan.</span></h2><div id="daftar" style="max-width:560px;width:100%"></div></section>
+<section id="pesan"><div class="p kecil"><i class="fa-solid fa-comment-dots"></i> Messages</div><h2>Titip<br><span class="p">pesan.</span></h2><div id="daftar" style="max-width:560px;width:100%"></div></section>
 
-<footer><div class="logo">9G</div><h2 style="font-size:2.6rem">9G<br><span class="p">Big family.</span></h2>
-<p>📍 SMPN 1 ANJATAN<br><small>Kec. Anjatan, Kab. Indramayu, Jawa Barat</small></p><h2 class="p" style="letter-spacing:.2em;font-size:2.4rem">2026/2027</h2><p class="kecil">Tahun ajaran</p>
-<p style="opacity:.5">© 2026/2027 9G Archive<br>Perancang: InuuTyzDev</p></footer>
+<footer><img class="logo" src="https://files.catbox.moe/6v81l2.jpg" alt="Logo Class IX-G"><h2 style="font-size:2.6rem">9G<br><span class="p">Big family.</span></h2>
+<p><i class="fa-solid fa-location-dot p"></i> SMPN 1 ANJATAN<br><small>Kec. Anjatan, Kab. Indramayu, Jawa Barat</small></p>
+<p class="kecil" style="margin-top:56px;opacity:.5">Instagram kami</p>
+<div class="sosmed"><a href="https://www.instagram.com/9g.archive_?dmpr=MTAzbjQ5aWNuZmI2cw%3D%3D&amp;utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Instagram 9G"><i class="fa-brands fa-instagram"></i></a></div>
+<p style="margin:0">@9g.archive</p>
+<p class="kecil" style="margin:48px 0 0">Tahun ajaran</p><h2 class="p" style="letter-spacing:.2em;font-size:2.4rem;margin-top:8px">2026/2027</h2>
+<p style="opacity:.5;margin-top:40px">Perancang: <span style="font-family:'Patrick Hand',cursive">InuuTyzDev</span></p></footer>
 
 <nav aria-label="Menu">
 <a href="#beranda" aria-label="Beranda"><svg class="i" viewBox="0 0 24 24"><path d="M4 10l8-7 8 7v10h-5v-6H9v6H4z"/></svg></a>
@@ -114,31 +118,83 @@ dialog img{display:block;max-width:100%;max-height:65vh;margin:10px auto;border-
 <a href="#pesan" aria-label="Pesan"><svg class="i" viewBox="0 0 24 24"><path d="M12 3a9 9 0 00-8 13l-1 5 5-1a9 9 0 104-17z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></svg></a>
 <button id="tema" aria-label="Ganti tema"><i class="fa-solid fa-sun"></i></button>
 </nav>
-<dialog id="besar"><button id="tutup" aria-label="Tutup">✕</button><img alt=""><div id="ket"></div></dialog>
+<dialog id="besar"><button id="tutup" aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button><img alt=""><div id="ket"></div></dialog>
 <script>
-// GANTI DI SINI. Untuk foto: taruh file di folder yang sama, lalu isi namanya, mis. "foto1.jpg"
-// Tambah nama file foto ke dalam daftar, mis. ["a.jpg","b.jpg"]. "" = kotak kosong
-const galeri={"Foto bersama":["https://files.catbox.moe/sz1r50.jpg","https://files.catbox.moe/7s1j6j.jpg","https://files.catbox.moe/v3a48b.jpg","https://files.catbox.moe/qajqwy.jpg"],"Foto event":["https://files.catbox.moe/fj7wmm.jpg","https://files.catbox.moe/4txyje.jpg","https://files.catbox.moe/txsvwf.jpg","https://files.catbox.moe/s29dx7.jpg"],"Foto random":["https://files.catbox.moe/5xwvvn.jpg","https://files.catbox.moe/2hnsyv.jpg","https://files.catbox.moe/3q6rqe.jpg","https://files.catbox.moe/8w02oq.jpg"]};
-const album=document.getElementById("album");
-Object.entries(galeri).forEach(([judul,foto])=>{
-  const el=document.createElement("div");el.className="set";
-  el.innerHTML=`<h3>${judul}</h3><div class="panggung">${foto.map((f,i)=>`<div class="slide">${f?`<img src="${f}" alt="${judul} ${i+1}">`:'<div class="kosong">📷</div>'}<button class="lihat"><i class="fa-solid fa-eye"></i> Lihat</button></div>`).join("")}</div><div class="tombol"><button aria-label="Sebelumnya">‹</button><span></span><button aria-label="Berikutnya">›</button></div>`;
+// DAFTAR FOTO: isi link lengkap (https://...) atau nama file di folder assets/ (huruf besar/kecil harus sama)
+const galeri = {
+  "Foto bersama": ["https://files.catbox.moe/sz1r50.jpg","https://files.catbox.moe/7s1j6j.jpg","https://files.catbox.moe/v3a48b.jpg","https://files.catbox.moe/qajqwy.jpg"],
+  "Foto event": ["https://files.catbox.moe/fj7wmm.jpg","https://files.catbox.moe/4txyje.jpg","https://files.catbox.moe/txsvwf.jpg","https://files.catbox.moe/s29dx7.jpg"],
+  "Foto random": ["https://files.catbox.moe/5xwvvn.jpg","https://files.catbox.moe/2hnsyv.jpg","https://files.catbox.moe/3q6rqe.jpg","https://files.catbox.moe/8w02oq.jpg"]
+};
+// KETERANGAN FOTO: "b1.jpg": "tulisan". Yang kosong memakai judul slider
+const keterangan = {};
+
+const album = document.getElementById("album");
+const besar = document.getElementById("besar");
+
+Object.entries(galeri).forEach(([judul, foto]) => {
+  const el = document.createElement("div");
+  el.className = "set";
+  el.innerHTML = `<h3>${judul}</h3><div class="panggung">${foto.map((f, i) =>
+    `<div class="slide"><img src="${f.startsWith("http") ? f : "assets/" + f}" data-file="${f}" alt="${judul} ${i + 1}" loading="lazy"><button class="lihat"><i class="fa-solid fa-eye"></i> Lihat</button></div>`
+  ).join("")}</div><div class="tombol"><button aria-label="Sebelumnya"><i class="fa-solid fa-chevron-left"></i></button><span></span><button aria-label="Berikutnya"><i class="fa-solid fa-chevron-right"></i></button></div>`;
   album.append(el);
-  let ke=0;const n=foto.length,kartu=el.querySelectorAll(".slide");
-  const atur=d=>{ke=(ke+d+n)%n;kartu.forEach((k,i)=>k.className="slide"+(i===ke?" tengah":i===(ke+1)%n?" kanan":i===(ke-1+n)%n?" kiri":""));el.querySelector("span").textContent=`${ke+1} / ${n}`};
-  const [a,b]=el.querySelectorAll("button");a.onclick=()=>atur(-1);b.onclick=()=>atur(1);
-  let x;const pg=el.querySelector(".panggung");pg.ontouchstart=e=>x=e.touches[0].clientX;
-  pg.ontouchend=e=>{const d=e.changedTouches[0].clientX-x;if(Math.abs(d)>40)atur(d<0?1:-1)};
+
+  // Foto yang tidak ditemukan diganti kotak kosong
+  el.querySelectorAll("img").forEach(img => {
+    img.onerror = () => {
+      const kosong = document.createElement("div");
+      kosong.className = "kosong";
+      kosong.innerHTML = '<i class="fa-solid fa-camera"></i>';
+      img.replaceWith(kosong);
+    };
+  });
+
+  let ke = 0;
+  const n = foto.length, kartu = el.querySelectorAll(".slide");
+  const atur = d => {
+    ke = (ke + d + n) % n;
+    kartu.forEach((k, i) => k.className = "slide" + (i === ke ? " tengah" : i === (ke + 1) % n ? " kanan" : i === (ke - 1 + n) % n ? " kiri" : ""));
+    el.querySelector(".tombol span").textContent = `${ke + 1} / ${n}`;
+  };
+  const [a, b] = el.querySelectorAll(".tombol button");
+  a.onclick = () => atur(-1);
+  b.onclick = () => atur(1);
+
+  let x;
+  const pg = el.querySelector(".panggung");
+  pg.ontouchstart = e => x = e.touches[0].clientX;
+  pg.ontouchend = e => {
+    const d = e.changedTouches[0].clientX - x;
+    if (Math.abs(d) > 40) atur(d < 0 ? 1 : -1);
+  };
   atur(0);
 });
+
+album.addEventListener("click", e => {
+  const t = e.target.closest(".lihat");
+  if (!t) return;
+  const img = t.parentElement.querySelector("img");
+  if (!img) return;
+  const gambar = besar.querySelector("img");
+  gambar.src = img.src;
+  gambar.alt = img.alt;
+  document.getElementById("ket").textContent = keterangan[img.dataset.file] || t.closest(".set").querySelector("h3").textContent;
+  besar.showModal();
+});
+document.getElementById("tutup").onclick = () => besar.close();
+besar.onclick = e => { if (e.target === besar) besar.close(); };
+</script>
+<script>
 // Pesan yang disetujui ditulis di sini: [["isi pesan","nama"]]
 const pesan=[["Request pesan","Siswa 1"],["Request pesan","Siswa 2"]];
 document.getElementById("daftar").innerHTML=pesan.map(([t,n])=>`<div class="kertas pesan"><div class="tape"></div>“${t}”<br><span class="p">${n}</span></div>`).join("");
 const tema=document.getElementById("tema");
 tema.onclick=()=>{
   const r=document.documentElement;
-  const ganti=()=>{const g=r.dataset.theme==="dark";r.dataset.theme=g?"light":"dark";tema.innerHTML=`<i class="fa-solid fa-${g?"moon":"sun"}"></i>`};
-  ganti();
+  const gelap=r.dataset.theme==="dark";
+  r.dataset.theme=gelap?"light":"dark";
+  tema.innerHTML=`<i class="fa-solid fa-${gelap?"moon":"sun"}"></i>`;
 };
 if("IntersectionObserver" in window){
   const amati=new IntersectionObserver(es=>{let i=0;es.forEach(e=>{
@@ -155,18 +211,14 @@ const tandai=()=>{
   menu.forEach((a,i)=>a.classList.toggle("aktif",i===k));
 };
 addEventListener("scroll",tandai,{passive:true});tandai();
-// KETERANGAN FOTO: "nama-file.jpg":"tulisan". Yang belum diisi memakai judul slider
-const keterangan={};
-const besar=document.getElementById("besar");
-album.addEventListener("click",e=>{
-  const t=e.target.closest(".lihat");if(!t)return;
-  const img=t.parentElement.querySelector("img");if(!img)return;
-  besar.querySelector("img").src=img.src;besar.querySelector("img").alt=img.alt;
-  document.getElementById("ket").textContent=keterangan[img.src.split("/").pop()]||t.closest(".set").querySelector("h3").textContent;
-  besar.showModal();
-});
-document.getElementById("tutup").onclick=()=>besar.close();
-besar.onclick=e=>{if(e.target===besar)besar.close()};
+</script>
+<script>
+// Animasi membal saat tombol ditekan
+document.addEventListener("click",e=>{
+  const t=e.target.closest("button,nav a,.sosmed a");
+  if(!t||!t.animate||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  t.animate([{scale:1},{scale:.75},{scale:1.15},{scale:1}],{duration:350,easing:"ease-out"});
+},true);
 </script>
 </body>
 </html>
