@@ -7,7 +7,7 @@ inuutyzdev copyright
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>9G Big Family</title>
-<link rel="icon" href="https://files.catbox.moe/6v81l2.jpg">
+<link rel="icon" href="assets/logo.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Patrick+Hand&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <style>
@@ -77,6 +77,25 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none}
 .logo-utama{width:min(52vw,200px);aspect-ratio:1;border-radius:50%;object-fit:cover;padding:5px;background:#fff;border:3px solid var(--p);box-shadow:5px 6px 0 var(--p);margin-bottom:28px}
 #beranda{min-height:100vh;min-height:100svh;padding:24px 24px 100px}
 #beranda .logo-utama{width:min(48vw,180px,22vh);margin-bottom:16px}
+/* bintang berputar dan melayang */
+#beranda .fa-star{display:inline-block;animation:putar 6s linear infinite,layang 4s ease-in-out infinite}
+#beranda p .fa-star{animation-duration:4s,3s;letter-spacing:0;width:1em;line-height:1;text-align:center;transform-origin:center}
+#beranda p .fa-star:first-child{margin-right:-4px}
+#beranda p .fa-star:last-child{margin-left:-10px}
+#beranda p .fa-star:last-child{animation-direction:reverse,reverse;animation-delay:0s,-1.5s}
+#beranda i.d.fa-star{opacity:.6}
+@keyframes putar{to{rotate:360deg}}
+@keyframes layang{0%,100%{translate:0 0}50%{translate:6px -14px}}
+@keyframes layang-kecil{50%{translate:0 -4px}}
+#beranda p .fa-star{animation-name:putar,layang-kecil}
+@media(prefers-reduced-motion:reduce){#beranda .fa-star{animation:none}}
+/* footer dipadatkan supaya muat satu layar */
+footer{padding:24px 24px 96px}
+footer .logo{width:112px;height:112px}
+footer h2{margin:8px 0!important}
+footer p{margin:6px 0!important}
+footer .kecil{margin-top:16px!important}
+.sosmed a{font-size:44px;padding:4px 16px}
 </style>
 </head>
 <body>
@@ -85,7 +104,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none}
 
 <section id="beranda">
 <i class="d fa-regular fa-star" style="top:6%;left:8%;color:var(--p)" aria-hidden="true"></i><i class="d fa-regular fa-heart" style="top:9%;right:12%;color:#00d3bb" aria-hidden="true"></i><i class="d fa-solid fa-location-arrow" style="top:58%;right:5%;color:var(--p)" aria-hidden="true"></i><i class="d fa-regular fa-face-smile" style="bottom:12%;left:10%" aria-hidden="true"></i>
-<img class="logo-utama" src="https://files.catbox.moe/6v81l2.jpg" alt="Logo Class IX-G">
+<img class="logo-utama" src="assets/logo.jpg" alt="Logo Class IX-G">
 <div class="kecil">Digital class archive</div><h1>Welcome</h1>
 <p class="kecil" style="font-size:24px"><i class="fa-solid fa-star" style="color:#f43098;font-size:16px"></i> to 9G <i class="fa-solid fa-star" style="color:#f43098;font-size:16px"></i></p>
 <div class="badge kecil">Tahun ajaran 2026/2027</div>
@@ -96,13 +115,13 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none}
 <div class="p kecil">About us</div><h2><span>Big family</span>9G.</h2><p class="kecil">Tahun ajaran 2026/2027</p>
 <p>Kami adalah keluarga besar 9G. Web ini adalah <b>arsip digital perjalanan kami</b>, tempat menyimpan kenangan, pesan, dan kebersamaan yang tak terbatas.</p></div></section>
 
-<section id="struktur"><h2>Struktur<br><span class="p">kelas.</span></h2><div class="bagan"><div class="wali">Wali kelas<b>Fatiya Dwi</b></div><div class="cabang"><div><i></i>Ketua kelas<b>Aurelya Intan A.</b></div><div><i></i>Wakil ketua<b>Malik Ibrahim</b></div></div><div class="cabang"><div><i></i>Sekretaris<b>Hilmi Bunga W.</b><b>Asih Mbuh</b></div><div><i></i>Bendahara<b>Nelva Mbuh</b><b>Fania Anastasya</b></div></div><div class="cabang"><div><i></i>Kebersihan<b>Ibnu Choirul A.</b><b>Aika Mbuh</b></div><div><i></i>Kerohanian<b>Aditya</b><b>Adenman W.</b></div></div></div></section>
+<section id="struktur"><h2>Struktur<br><span class="p">kelas.</span></h2><div class="bagan"><div class="wali">Wali kelas<b>Fatiya Dwi</b></div><div class="cabang"><div><i></i>Ketua kelas<b>Aurelya Intan A.</b></div><div><i></i>Wakil ketua<b>Malik Ibrahim</b></div></div><div class="cabang"><div><i></i>Sekretaris<b>Hilmi Bunga W.</b><b>Sri Asih H.</b></div><div><i></i>Bendahara<b>Nelva Soleha T.</b><b>Fania Anastasya</b></div></div><div class="cabang"><div><i></i>Kebersihan<b>Ibnu Choirul A.</b><b>Aika Sya'baniah</b></div><div><i></i>Kerohanian<b>Aditya</b><b>Adenman W.</b></div></div></div></section>
 
 <section id="galeri"><div class="p kecil"><i class="fa-solid fa-camera"></i> Gallery</div><h2>Koleksi<br><span class="p">kenangan.</span></h2><p class="kecil">Foto yang tersimpan rapi.</p><div id="album"></div></section>
 
 <section id="pesan"><div class="p kecil"><i class="fa-solid fa-comment-dots"></i> Messages</div><h2>Titip<br><span class="p">pesan.</span></h2><div id="daftar" style="max-width:560px;width:100%"></div></section>
 
-<footer><img class="logo" src="https://files.catbox.moe/6v81l2.jpg" alt="Logo Class IX-G"><h2 style="font-size:2.6rem">9G<br><span class="p">Big family.</span></h2>
+<footer><img class="logo" src="assets/logo.jpg" alt="Logo Class IX-G"><h2 style="font-size:2.6rem">9G<br><span class="p">Big family.</span></h2>
 <p><i class="fa-solid fa-location-dot p"></i> SMPN 1 ANJATAN<br><small>Kec. Anjatan, Kab. Indramayu, Jawa Barat</small></p>
 <p class="kecil" style="margin-top:56px;opacity:.5">Instagram kami</p>
 <div class="sosmed"><a href="https://www.instagram.com/9g.archive_?dmpr=MTAzbjQ5aWNuZmI2cw%3D%3D&amp;utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Instagram 9G"><i class="fa-brands fa-instagram"></i></a></div>
@@ -119,72 +138,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none}
 <button id="tema" aria-label="Ganti tema"><i class="fa-solid fa-sun"></i></button>
 </nav>
 <dialog id="besar"><button id="tutup" aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button><img alt=""><div id="ket"></div></dialog>
-<script>
-// DAFTAR FOTO: isi link lengkap (https://...) atau nama file di folder assets/ (huruf besar/kecil harus sama)
-const galeri = {
-  "Foto bersama": ["https://files.catbox.moe/sz1r50.jpg","https://files.catbox.moe/7s1j6j.jpg","https://files.catbox.moe/v3a48b.jpg","https://files.catbox.moe/qajqwy.jpg"],
-  "Foto event": ["https://files.catbox.moe/fj7wmm.jpg","https://files.catbox.moe/4txyje.jpg","https://files.catbox.moe/txsvwf.jpg","https://files.catbox.moe/s29dx7.jpg"],
-  "Foto random": ["https://files.catbox.moe/5xwvvn.jpg","https://files.catbox.moe/2hnsyv.jpg","https://files.catbox.moe/3q6rqe.jpg","https://files.catbox.moe/8w02oq.jpg"]
-};
-// KETERANGAN FOTO: "b1.jpg": "tulisan". Yang kosong memakai judul slider
-const keterangan = {};
-
-const album = document.getElementById("album");
-const besar = document.getElementById("besar");
-
-Object.entries(galeri).forEach(([judul, foto]) => {
-  const el = document.createElement("div");
-  el.className = "set";
-  el.innerHTML = `<h3>${judul}</h3><div class="panggung">${foto.map((f, i) =>
-    `<div class="slide"><img src="${f.startsWith("http") ? f : "assets/" + f}" data-file="${f}" alt="${judul} ${i + 1}" loading="lazy"><button class="lihat"><i class="fa-solid fa-eye"></i> Lihat</button></div>`
-  ).join("")}</div><div class="tombol"><button aria-label="Sebelumnya"><i class="fa-solid fa-chevron-left"></i></button><span></span><button aria-label="Berikutnya"><i class="fa-solid fa-chevron-right"></i></button></div>`;
-  album.append(el);
-
-  // Foto yang tidak ditemukan diganti kotak kosong
-  el.querySelectorAll("img").forEach(img => {
-    img.onerror = () => {
-      const kosong = document.createElement("div");
-      kosong.className = "kosong";
-      kosong.innerHTML = '<i class="fa-solid fa-camera"></i>';
-      img.replaceWith(kosong);
-    };
-  });
-
-  let ke = 0;
-  const n = foto.length, kartu = el.querySelectorAll(".slide");
-  const atur = d => {
-    ke = (ke + d + n) % n;
-    kartu.forEach((k, i) => k.className = "slide" + (i === ke ? " tengah" : i === (ke + 1) % n ? " kanan" : i === (ke - 1 + n) % n ? " kiri" : ""));
-    el.querySelector(".tombol span").textContent = `${ke + 1} / ${n}`;
-  };
-  const [a, b] = el.querySelectorAll(".tombol button");
-  a.onclick = () => atur(-1);
-  b.onclick = () => atur(1);
-
-  let x;
-  const pg = el.querySelector(".panggung");
-  pg.ontouchstart = e => x = e.touches[0].clientX;
-  pg.ontouchend = e => {
-    const d = e.changedTouches[0].clientX - x;
-    if (Math.abs(d) > 40) atur(d < 0 ? 1 : -1);
-  };
-  atur(0);
-});
-
-album.addEventListener("click", e => {
-  const t = e.target.closest(".lihat");
-  if (!t) return;
-  const img = t.parentElement.querySelector("img");
-  if (!img) return;
-  const gambar = besar.querySelector("img");
-  gambar.src = img.src;
-  gambar.alt = img.alt;
-  document.getElementById("ket").textContent = keterangan[img.dataset.file] || t.closest(".set").querySelector("h3").textContent;
-  besar.showModal();
-});
-document.getElementById("tutup").onclick = () => besar.close();
-besar.onclick = e => { if (e.target === besar) besar.close(); };
-</script>
+<script src="galery.js"></script>
 <script>
 // Pesan yang disetujui ditulis di sini: [["isi pesan","nama"]]
 const pesan=[["Request pesan","Siswa 1"],["Request pesan","Siswa 2"]];
@@ -219,6 +173,54 @@ document.addEventListener("click",e=>{
   if(!t||!t.animate||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
   t.animate([{scale:1},{scale:.75},{scale:1.15},{scale:1}],{duration:350,easing:"ease-out"});
 },true);
+</script>
+<script>
+// Animasi foto: muncul dari kecil lalu membesar
+(()=>{
+  if(!Element.prototype.animate||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  const pop=el=>el.animate([{scale:.3,opacity:0},{scale:1.08,opacity:1,offset:.7},{scale:1,opacity:1}],{duration:550,easing:"ease-out"});
+  const lihat="IntersectionObserver" in window&&new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting)pop(e.target.querySelector(".tengah>:first-child"));
+  }),{threshold:.4});
+  document.querySelectorAll(".panggung").forEach(p=>{
+    if(lihat)lihat.observe(p);
+    // saat ganti foto lewat tombol atau geser
+    p.addEventListener("ganti",()=>pop(p.querySelector(".tengah>:first-child")));
+    let aktif=p.querySelector(".tengah");
+    new MutationObserver(()=>{
+      const t=p.querySelector(".tengah");
+      if(t&&t!==aktif){aktif=t;p.dispatchEvent(new Event("ganti"))}
+    }).observe(p,{subtree:true,attributeFilter:["class"]});
+  });
+  // saat foto dibuka penuh
+  document.getElementById("album").addEventListener("click",e=>{
+    if(e.target.closest(".lihat")&&besar.open)pop(besar.querySelector("img"));
+  });
+})();
+</script>
+<script>
+// Geser sedikit saja sudah pindah halaman
+(()=>{
+  const hal=[...document.querySelectorAll("section,footer")];
+  let x,y,tujuan;
+  addEventListener("touchstart",e=>{
+    tujuan=null;
+    if(e.touches.length>1||besar.open)return;
+    x=e.touches[0].clientX;y=e.touches[0].clientY;
+    const i=hal.findIndex(h=>{const r=h.getBoundingClientRect();return r.top<=innerHeight/2&&r.bottom>innerHeight/2});
+    if(i<0)return;
+    const r=hal[i].getBoundingClientRect();
+    // di halaman yang panjang, pindah hanya kalau sudah di ujungnya
+    tujuan={bawah:r.bottom<=innerHeight+8?hal[i+1]:null,atas:r.top>=-8?hal[i-1]:null};
+  },{passive:true});
+  addEventListener("touchend",e=>{
+    if(!tujuan)return;
+    const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;
+    if(Math.abs(dy)<30||Math.abs(dy)<Math.abs(dx))return;
+    const t=dy<0?tujuan.bawah:tujuan.atas;
+    if(t)setTimeout(()=>t.scrollIntoView({behavior:"smooth",block:"start"}),60);
+  },{passive:true});
+})();
 </script>
 </body>
 </html>
