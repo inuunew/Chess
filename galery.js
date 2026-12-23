@@ -15,7 +15,7 @@ Object.entries(galeri).forEach(([judul, foto]) => {
   el.className = "set";
   el.innerHTML = `<h3>${judul}</h3><div class="panggung">${foto.map((f, i) =>
     `<div class="slide"><img src="assets/${f}" data-file="${f}" alt="${judul} ${i + 1}" loading="lazy"><button class="lihat"><i class="fa-solid fa-eye"></i> Lihat</button></div>`
-  ).join("")}</div><div class="tombol"><button aria-label="Sebelumnya">‹</button><span></span><button aria-label="Berikutnya">›</button></div>`;
+  ).join("")}</div><div class="tombol"><button aria-label="Sebelumnya"><i class="fa-solid fa-chevron-left"></i></button><span></span><button aria-label="Berikutnya"><i class="fa-solid fa-chevron-right"></i></button></div>`;
   album.append(el);
 
   // Foto yang tidak ditemukan diganti kotak kosong
@@ -23,7 +23,7 @@ Object.entries(galeri).forEach(([judul, foto]) => {
     img.onerror = () => {
       const kosong = document.createElement("div");
       kosong.className = "kosong";
-      kosong.textContent = "📷";
+      kosong.innerHTML = '<i class="fa-solid fa-camera"></i>';
       img.replaceWith(kosong);
     };
   });
@@ -60,5 +60,15 @@ album.addEventListener("click", e => {
   document.getElementById("ket").textContent = keterangan[img.dataset.file] || t.closest(".set").querySelector("h3").textContent;
   besar.showModal();
 });
-document.getElementById("tutup").onclick = () => besar.close();
-besar.onclick = e => { if (e.target === besar) besar.close(); };
+// Tutup dengan animasi mengecil
+let menutup = false;
+const tutupFoto = () => {
+  if (menutup) return;
+  if (!besar.animate || matchMedia("(prefers-reduced-motion:reduce)").matches) return besar.close();
+  menutup = true;
+  const anim = besar.animate([{scale:1,opacity:1},{scale:.3,opacity:0}], {duration:250, easing:"ease-in", fill:"forwards"});
+  anim.onfinish = () => { besar.close(); anim.cancel(); menutup = false; };
+};
+document.getElementById("tutup").onclick = tutupFoto;
+besar.onclick = e => { if (e.target === besar) tutupFoto(); };
+besar.addEventListener("cancel", e => { e.preventDefault(); tutupFoto(); });
